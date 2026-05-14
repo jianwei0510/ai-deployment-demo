@@ -1,6 +1,9 @@
 FROM node:22-alpine AS deps
 WORKDIR /app
+ENV DATABASE_URL="postgresql://todo:todo@localhost:5432/todo_app?schema=public"
 COPY package.json package-lock.json ./
+COPY prisma ./prisma
+COPY prisma.config.ts ./
 RUN npm ci
 
 FROM node:22-alpine AS builder
